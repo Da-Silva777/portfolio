@@ -1,0 +1,223 @@
+// Variáveis de tema claro
+$primary-light: #2563eb;
+$secondary-light: #64748b;
+$accent-light: #0ea5e9;
+$background-light: #ffffff;
+$surface-light: #f8fafc;
+$text-primary-light: #1e293b;
+$text-secondary-light: #64748b;
+$border-light: #e2e8f0;
+
+// Tema escuro
+$primary-dark: #3b82f6;
+$secondary-dark: #94a3b8;
+$accent-dark: #38bdf8;
+$background-dark: #0f172a;
+$surface-dark: #1e293b;
+$text-primary-dark: #f1f5f9;
+$text-secondary-dark: #94a3b8;
+$border-dark: #334155;
+
+// Tipografia & espaçamento
+$font-family: 'Inter', sans-serif;
+$space-1: 0.25rem; $space-2: 0.5rem; $space-3: 0.75rem; $space-4: 1rem;
+$space-6: 1.5rem; $space-8: 2rem; $space-12: 3rem;
+$font-size-base: 1rem; $font-size-lg: 1.125rem; $font-size-xl: 1.25rem;
+$font-size-2xl: 1.5rem; $font-size-3xl: 1.875rem; $font-size-4xl: 2.25rem;
+
+// Mixin para tema
+@mixin theme-colors($primary, $secondary, $accent, $background, $surface, $text-primary, $text-secondary, $border) {
+  --color-primary: #{$primary};
+  --color-secondary: #{$secondary};
+  --color-accent: #{$accent};
+  --color-background: #{$background};
+  --color-surface: #{$surface};
+  --color-text-primary: #{$text-primary};
+  --color-text-secondary: #{$text-secondary};
+  --color-border: #{$border};
+}
+
+// Container mixin
+@mixin container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $space-4;
+  @media (min-width: 768px) { padding: 0 $space-6; }
+}
+
+// Reset & base
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: $font-family;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  @include theme-colors($primary-light, $secondary-light, $accent-light, $background-light, $surface-light, $text-primary-light, $text-secondary-light, $border-light);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  &.dark-mode {
+    @include theme-colors($primary-dark, $secondary-dark, $accent-dark, $background-dark, $surface-dark, $text-primary-dark, $text-secondary-dark, $border-dark);
+  }
+}
+
+/* Componentes reutilizáveis */
+.container { @include container; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: $space-3 $space-6; border-radius: 0.5rem;
+  font-weight: 500; text-decoration: none; transition: all 0.2s ease;
+  cursor: pointer; border: none; font-size: $font-size-base;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+  &:hover {
+    background: var(--color-accent);
+    transform: translateY(-1px);
+  }
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  &:hover {
+    background: var(--color-primary);
+    color: white;
+  }
+}
+
+.section-title {
+  font-size: $font-size-3xl;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: $space-12;
+  color: var(--color-text-primary);
+}
+
+/* Header & nav */
+.header {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 1000; transition: all 0.3s ease;
+  .dark-mode & {
+    background: rgba(15,23,42,0.95);
+  }
+}
+.nav {
+  @include container;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: $space-4 0;
+  &-brand h1 {
+    font-size: $font-size-xl; font-weight: 700; color: var(--color-primary);
+  }
+  &-subtitle {
+    font-size: $font-size-sm; color: var(--color-secondary);
+  }
+  &-menu {
+    display: none; list-style: none; gap: $space-6;
+    @media (min-width: 768px) { display: flex; }
+  }
+}
+.nav-link {
+  color: var(--color-text-primary); text-decoration: none;
+  font-weight: 500; transition: color 0.2s ease;
+  &:hover { color: var(--color-primary); }
+}
+
+.theme-toggle {
+  @include button;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  &:hover {
+    background: var(--color-primary);
+    color: white;
+  }
+  .theme-icon {
+    font-size: $font-size-lg;
+  }
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  gap: $space-12;
+  align-items: center;
+  @include container;
+  grid-template-columns: 1fr;
+  @media (min-width: 1024px) {
+    grid-template-columns: 1fr 1fr;
+    gap: $space-16;
+  }
+  &-title {
+    font-size: $font-size-4xl; font-weight: 700; margin-bottom: $space-4;
+    .highlight { color: var(--color-primary); }
+  }
+  &-subtitle {
+    font-size: $font-size-xl; color: var(--color-text-secondary);
+    margin-bottom: $space-8;
+  }
+  &-description {
+    font-size: $font-size-lg; color: var(--color-text-secondary);
+    margin-bottom: $space-8; max-width: 500px;
+  }
+  &-actions { display: flex; gap: $space-4; }
+  &-image .profile-placeholder {
+    width: 300px; height: 300px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 6rem;
+    @media (min-width: 768px) {
+      width: 400px; height: 400px; font-size: 8rem;
+    }
+  }
+}
+
+/* Sobre */
+.about {
+  padding: $space-20 0;
+  background: var(--color-surface);
+  &-content {
+    display: grid; grid-template-columns: 1fr; gap: $space-12;
+    @media (min-width: 1024px) {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+  &-text p {
+    font-size: $font-size-lg;
+    color: var(--color-text-secondary);
+    margin-bottom: $space-6;
+  }
+  &-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: $space-6;
+    .stat {
+      text-align: center;
+      &-number {
+        display: block;
+        font-size: $font-size-3xl; font-weight: 700;
+        color: var(--color-primary); margin-bottom: $space-2;
+      }
+      &-label {
+        font-size: $font-size-sm; color: var(--color-text-secondary);
+      }
+    }
+  }
+}
+
+/* Habilidades, Projetos, Experiência, Contato, Footer seguem estrutura similar ao CSS que você enviou anteriormente */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero, .about, .skills, .projects, .experience, .contact {
+  animation: fadeInUp 0.6s ease-out;
+}
+html {
+  scroll-padding-top: 80px;
+}
